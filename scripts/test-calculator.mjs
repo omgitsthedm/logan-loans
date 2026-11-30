@@ -13,7 +13,8 @@ assert.ok(script, 'calculator script exists');
 
 function element(dataset = {}) {
   return {
-    dataset, style: {}, value: '', textContent: '', innerHTML: '', listeners: {},
+    dataset, style: {}, value: '', textContent: '', innerHTML: '', listeners: {}, attributes: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
     classList: { add() {}, remove() {}, toggle() { return true; } },
     addEventListener(name, callback) { this.listeners[name] = callback; },
     appendChild() {},
@@ -25,10 +26,13 @@ const get = (id) => {
   return elements.get(id);
 };
 const choices = Object.fromEntries(['conv', 'fha', 'va', 'jumbo'].map((type) => [type, element({ type })]));
+const downChoices = Object.fromEntries(['3.5', '5', '20', '25'].map((down) => [down, element({ down })]));
+assert.match(html, /data-down="3\.5" data-down-type="fha"/);
+downChoices['3.5'].dataset.downType = 'fha';
 const document = {
   getElementById: get,
   createElement: () => element(),
-  querySelectorAll: (selector) => selector === '[data-type]' ? Object.values(choices) : [],
+  querySelectorAll: (selector) => ({ '[data-type]': Object.values(choices), '[data-down]': Object.values(downChoices) })[selector] || [],
 };
 runInNewContext(script, { document });
 
@@ -48,4 +52,18 @@ get('numHomePrice').listeners.input({ target: { value: '800000' } });
 assert.match(get('cmp5Desc').textContent, /^\$40,000 down/);
 assert.match(get('cmp20Desc').textContent, /^\$160,000 down/);
 assert.match(get('cmp25Desc').textContent, /^\$200,000 down/);
+downChoices['3.5'].listeners.click();
+assert.equal(get('lblType').textContent, 'FHA');
+assert.equal(choices.fha.attributes['aria-pressed'], 'true');
+assert.equal(downChoices['3.5'].attributes['aria-pressed'], 'true');
+assert.equal(get('outPMI').textContent, '$547');
+choices.conv.listeners.click();
+assert.equal(downChoices['3.5'].attributes['aria-pressed'], 'false');
+assert.equal(get('outPMI').textContent, '$515');
+choices.va.listeners.click();
+assert.equal(get('lblDownPct').textContent, '0%');
+downChoices['5'].listeners.click();
+assert.equal(get('lblType').textContent, 'VA');
+assert.equal(get('lblDownPct').textContent, '5%');
+assert.equal(downChoices['5'].attributes['aria-pressed'], 'true');
 console.log('Calculator regression passed: default payment, four loan modes, and changing down-payment descriptions.');

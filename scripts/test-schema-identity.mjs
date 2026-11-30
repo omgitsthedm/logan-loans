@@ -21,6 +21,17 @@ test('an anonymous or legacy business cannot fragment the entity again', () => {
     assert.ok(schemaIdentityIssues(graph, url).some((message) => message.includes('business')));
   }
 });
+test('a city service keeps its own URL without redefining the business', () => {
+  const graph = connectedGraph();
+  graph[0].name = 'Logan Loans — Paradise Valley Mortgage';
+  graph[0].url = url;
+  const issues = schemaIdentityIssues(graph, url);
+  assert.ok(issues.some((message) => message.includes('name must be consistent')));
+  assert.ok(issues.some((message) => message.includes('URL must use the site root')));
+  graph[0].name = 'Logan Loans';
+  graph[0].url = 'https://logan.loans/';
+  assert.deepEqual(schemaIdentityIssues(graph, url), []);
+});
 test('the employer cannot be collapsed into the brand', () => {
   const graph = connectedGraph(); graph[1].worksFor['@id'] = BUSINESS_ID;
   assert.ok(schemaIdentityIssues(graph, url).some((message) => message.includes('Forward Loans')));

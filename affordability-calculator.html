@@ -11,14 +11,14 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <title>Arizona Home Affordability Calculator | Logan Loans</title>
-  <meta name="description" content="Estimate a home-price range from your income, debts, and down payment. Plan an Arizona home purchase with Logan Sullivan. No email required." />
+  <meta name="description" content="Estimate a home price, loan amount and monthly payment from your income, debts and down payment. Adjust the interest rate, property tax, insurance and HOA." />
   <link rel="canonical" href="https://logan.loans/affordability-calculator" />
   <meta name="geo.region" content="US-AZ" />
   <meta name="geo.placename" content="Phoenix, Arizona" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Logan Loans">
   <meta property="og:title" content="Arizona Home Affordability Calculator | Logan Loans" />
-  <meta property="og:description" content="Estimate a home-price range from your income, debts, and down payment. Plan an Arizona home purchase with Logan Sullivan. No email required." />
+  <meta property="og:description" content="Estimate a home price, loan amount and monthly payment from your income, debts and down payment. Adjust the interest rate, property tax, insurance and HOA." />
   <meta property="og:url" content="https://logan.loans/affordability-calculator" />
   <meta property="og:image" content="https://logan.loans/assets/img/logan-main.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -101,7 +101,7 @@
   {
     "@context": "https://schema.org",
     "@graph": [
-      {"@type":"WebApplication","name":"Home Affordability Calculator","url":"https://logan.loans/affordability-calculator","description":"Calculate how much house you can afford based on income, debt, and down payment.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+      {"@type":"WebApplication","name":"Home Affordability Calculator","url":"https://logan.loans/affordability-calculator","description":"Estimate a home price, loan amount and monthly housing costs using the income, debt and down payment you enter.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
       {"@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Home","item":"https://logan.loans/"},
         {"@type":"ListItem","position":2,"name":"Tools","item":"https://logan.loans/tools"},
@@ -110,7 +110,7 @@
     ]
   }
   </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://logan.loans/affordability-calculator#webpage","url":"https://logan.loans/affordability-calculator","name":"How much house can you afford in Arizona?","publisher":{"@id":"https://logan.loans/#business"},"isPartOf":{"@id":"https://logan.loans/#website"},"inLanguage":"en-US","description":"Estimate a home-price range from your income, debts, and down payment. Plan an Arizona home purchase with Logan Sullivan. No email required."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://logan.loans/affordability-calculator#webpage","url":"https://logan.loans/affordability-calculator","name":"How much house can you afford in Arizona?","publisher":{"@id":"https://logan.loans/#business"},"isPartOf":{"@id":"https://logan.loans/#website"},"inLanguage":"en-US","description":"Estimate a home price, loan amount and monthly payment from your income, debts and down payment. Adjust the interest rate, property tax, insurance and HOA."}</script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -158,7 +158,7 @@
         <div class="threshold" aria-hidden="true"></div>
         <p class="kicker">Free Tool · No Email Required</p>
         <h1 class="h1">How much house can you afford in Arizona?</h1>
-        <p class="p" style="margin-top:14px">Enter your income, debts, and down payment to explore a home-price range. This estimate uses the assumptions below. It is not a loan approval or a spending limit.</p>
+        <p class="p" style="margin-top:14px">Enter your income, monthly debts and down payment to estimate a home price, the amount you would borrow and your monthly housing costs. No email required.</p>
       </div>
     </section>
 
@@ -171,8 +171,8 @@
 
             <div class="calcGroup">
               <div class="calcLabel"><span>Annual gross income (combined)</span><span class="calcLabelValue" id="lblIncome">$120,000</span></div>
-              <input type="range" id="rngIncome" min="30000" max="500000" step="2000" value="120000" aria-label="Annual gross income slider">
-              <input class="calcInput" type="number" id="numIncome" min="20000" max="2000000" step="1000" value="120000" aria-label="Annual gross income" inputmode="numeric">
+              <input type="range" id="rngIncome" min="20000" max="2000000" step="1000" value="120000" aria-label="Annual gross income slider">
+              <input class="calcInput" type="number" id="numIncome" min="20000" max="2000000" step="1" value="120000" aria-label="Annual gross income" inputmode="numeric">
             </div>
 
             <div class="calcGroup">
@@ -194,7 +194,7 @@
             <div class="calcGroup">
               <div class="calcLabel"><span>Property tax (annual %)</span><span class="calcLabelValue" id="lblTax">0.60%</span></div>
               <input type="range" id="rngTax" min="0" max="2.5" step="0.05" value="0.6" aria-label="Annual property tax percentage slider">
-              <p class="small muted" style="margin:6px 0 0 0;font-size:13px">Arizona average is 0.6%.</p>
+              <p class="small muted" style="margin:6px 0 0 0;font-size:13px">The 0.60% starting value is an example. Use the property’s annual tax bill to adjust it.</p>
             </div>
 
             <div class="calcGroup">
@@ -209,33 +209,35 @@
           </div>
 
           <div class="calcOutput" aria-live="polite">
-            <p class="outLabel">Maximum home price</p>
-            <p class="outBig" id="outPrice">$485,000</p>
-            <p class="outSub" id="outSubText">Based on 43% back-end DTI, your income, and current rates.</p>
+            <p class="outLabel">Estimated home price</p>
+            <p class="outBig" id="outPrice">$398,000</p>
+            <p class="outSub" id="outSubText">Highest price in $1,000 steps within the model’s monthly budget.</p>
 
             <div class="ratioRow">
               <div class="ratioBox">
                 <p class="ratioLabel">Front-End DTI</p>
                 <p class="ratioValue" id="outFrontDTI">28%</p>
-                <p class="ratioStatus" id="outFrontStatus">Comfortable</p>
+                <p class="ratioStatus">Housing share of income</p>
               </div>
               <div class="ratioBox">
                 <p class="ratioLabel">Back-End DTI</p>
-                <p class="ratioValue" id="outBackDTI">36%</p>
-                <p class="ratioStatus" id="outBackStatus">Strong</p>
+                <p class="ratioValue" id="outBackDTI">33%</p>
+                <p class="ratioStatus">Housing and other debt</p>
               </div>
             </div>
 
             <div class="breakdown">
-              <div class="bdRow"><span class="bdLabel">Loan amount</span><span class="bdValue" id="outLoan">$425,000</span></div>
-              <div class="bdRow"><span class="bdLabel">Max monthly housing</span><span class="bdValue" id="outMaxMonthly">$2,800</span></div>
-              <div class="bdRow"><span class="bdLabel">Estimated P&I</span><span class="bdValue" id="outPI">$2,827</span></div>
-              <div class="bdRow"><span class="bdLabel">Tax + Insurance + HOA</span><span class="bdValue" id="outEscrow">$367</span></div>
-              <div class="bdRow"><span class="bdLabel">Total monthly housing</span><span class="bdValue" id="outTotal">$3,194</span></div>
+              <div class="bdRow"><span class="bdLabel">Loan amount</span><span class="bdValue" id="outLoan">$338,000</span></div>
+              <div class="bdRow"><span class="bdLabel">Modeled monthly budget</span><span class="bdValue" id="outMaxMonthly">$2,800</span></div>
+              <div class="bdRow"><span class="bdLabel">Principal and interest</span><span class="bdValue" id="outPI">$2,249</span></div>
+              <div class="bdRow"><span class="bdLabel">Property tax, home insurance and HOA</span><span class="bdValue" id="outEscrow">$324</span></div>
+              <div class="bdRow"><span class="bdLabel">Estimated mortgage insurance</span><span class="bdValue" id="outPMI">$225</span></div>
+              <div class="bdRow"><span class="bdLabel">Total monthly housing</span><span class="bdValue" id="outTotal">$2,798</span></div>
             </div>
 
+            <noscript><p class="outSub">The example above uses the starting values. Enable JavaScript to recalculate with your own numbers.</p></noscript>
             <div class="ctaBlock">
-              <a class="btn btnMint" href="https://forward.loans/loan-officer/logan-sullivan/" rel="noopener">Use this estimate to get pre-approved</a>
+              <a class="btn btnMint" href="https://forward.loans/loan-officer/logan-sullivan/" rel="noopener">Discuss preapproval with Logan</a>
               <a class="btn btnGhost" href="tel:+14808037763">Call Logan: (480) 803-7763</a>
               <a class="btn btnGhost" href="mailto:logan@forward.loans">Email Logan about your estimate</a>
             </div>
@@ -244,14 +246,15 @@
 
         <div style="margin-top:48px">
           <h2 class="h2">How this calculator works</h2>
-          <p class="p">Lenders use two ratios: <strong>front-end DTI</strong> (housing payment ÷ gross income) and <strong>back-end DTI</strong> (total monthly debt + housing ÷ gross income). Conventional loans typically cap back-end DTI at 43-50%; FHA can go higher.</p>
-          <p class="p" style="margin-top:14px">This calculator targets a 36% back-end DTI by default — the "comfortable" ceiling, not the maximum. Underwriting may approve you for more, but that doesn't mean you should buy at the absolute ceiling. Logan walks through your real numbers (and the trade-offs) on a 15-minute pre-approval call.</p>
+          <p class="p">The model uses the smaller of two budgets. It allows up to 28% of gross monthly income for housing and up to 36% for housing and your other debt payments combined. For example, $120,000 a year is $10,000 a month before taxes. With $500 in other monthly debt, the housing budget is $2,800.</p>
+          <p class="p" style="margin-top:14px">The estimate includes principal and interest on a 30-year fixed-rate loan, property tax, homeowners insurance and HOA dues. With less than 20% down, this model adds estimated mortgage insurance of 0.8% of the loan per year. Use the rate and costs for the property you’re considering. Amounts are rounded to whole dollars.</p>
+          <p class="p" style="margin-top:14px">An actual lender reviews your application and sets its own limits. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/">Consumer Financial Protection Bureau explains debt-to-income ratios</a>. For a price you already have in mind, use the <a href="./calculator">monthly mortgage payment calculator</a>.</p>
         </div>
 
         <div class="porch" style="margin-top:48px">
           <div style="flex:1;min-width:240px">
-            <h2 class="h3" style="margin:0 0 6px 0">Estimate is one number. Approval letter is another.</h2>
-            <p class="small muted" style="margin:0">Real lender, real numbers, no surprises.</p>
+            <h2 class="h3" style="margin:0 0 6px 0">Buying your first home in Arizona?</h2>
+            <p class="small muted" style="margin:0">Share your target price, down payment, and monthly budget with Logan Sullivan, NMLS #2466872. Ask which income and asset records you’ll need to provide through the lender’s secure application.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btnPrimary" href="https://forward.loans/loan-officer/logan-sullivan/" rel="noopener">Get Pre-Approved</a>
@@ -310,104 +313,93 @@
     const $ = id => document.getElementById(id);
     const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 
-    function maxLoanAt(monthly, rate, years){
-      const r = rate/100/12, n = years*12;
-      if (monthly <= 0) return 0;
-      if (r === 0) return monthly * n;
-      return monthly * (Math.pow(1+r,n)-1) / (r * Math.pow(1+r,n));
-    }
-    function piPayment(loan, rate, years){
-      const r = rate/100/12, n = years*12;
-      if (loan <= 0) return 0;
-      if (r === 0) return loan/n;
-      return loan * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+    const incomeField = $('numIncome');
+    const incomeSlider = $('rngIncome');
+    const defaultExplanation = $('outSubText').textContent;
+
+    function clearEstimate(explanation, budget) {
+      for (const id of ['outPrice','outLoan','outPI','outEscrow','outPMI','outTotal','outFrontDTI','outBackDTI']) {
+        $(id).textContent = '—';
+      }
+      $('outMaxMonthly').textContent = budget === undefined ? '—' : fmt(budget);
+      $('outSubText').textContent = explanation;
     }
 
-    function calc(){
-      const income = +$('rngIncome').value;
+    function calc() {
+      const income = incomeField.valueAsNumber;
       const debt = +$('rngDebt').value;
       const down = +$('rngDown').value;
       const rate = +$('rngRate').value;
       const taxPct = +$('rngTax').value;
       const insAnnual = +$('rngIns').value;
       const hoa = +$('rngHoa').value;
-
-      $('numIncome').value = income;
-      $('lblIncome').textContent = fmt(income);
+      const validIncome = Number.isFinite(income) && incomeField.validity.valid;
+      $('lblIncome').textContent = validIncome ? fmt(income) : '—';
       $('lblDebt').textContent = fmt(debt);
       $('lblDown').textContent = fmt(down);
-      $('lblRate').textContent = rate.toFixed(2)+'%';
-      $('lblTax').textContent = taxPct.toFixed(2)+'%';
+      $('lblRate').textContent = rate.toFixed(2) + '%';
+      $('lblTax').textContent = taxPct.toFixed(2) + '%';
       $('lblIns').textContent = fmt(insAnnual);
       $('lblHoa').textContent = fmt(hoa);
 
-      const monthlyIncome = income / 12;
-      // Use 36% back-end DTI as comfortable target (43% is max conventional)
-      const maxBackEndDTI = 0.36;
-      const maxHousingFromBackEnd = (monthlyIncome * maxBackEndDTI) - debt;
-      const maxHousingFromFrontEnd = monthlyIncome * 0.28;
-      const maxHousing = Math.min(maxHousingFromBackEnd, maxHousingFromFrontEnd);
-
-      // Solve iteratively for max home price.
-      // Total housing = P&I + tax/12 + ins/12 + hoa + PMI(if applicable)
-      // tax = price * taxPct/100/12, ins = insAnnual/12 (assumed flat for simplicity)
-      // P&I depends on loan = price - down
-      // Iterate: pick price, compute total, adjust.
-      let price = 500000;
-      for (let i=0;i<50;i++){
-        const loan = Math.max(price - down, 0);
-        const pi = piPayment(loan, rate, 30);
-        const tax = price * (taxPct/100) / 12;
-        const ins = insAnnual / 12;
-        const downPct = price > 0 ? (down/price)*100 : 0;
-        const pmi = downPct < 20 ? loan * 0.008 / 12 : 0;
-        const total = pi + tax + ins + hoa + pmi;
-        // Adjust price proportionally
-        if (Math.abs(total - maxHousing) < 1) break;
-        if (total > maxHousing) price *= (maxHousing/total) * 0.98;
-        else price *= (maxHousing/total) * 1.005;
-        if (price < 0) price = 0;
+      if (!validIncome) {
+        clearEstimate('Enter an annual gross income from $20,000 to $2,000,000.');
+        return;
       }
-      const finalPrice = Math.max(0, Math.round(price/1000)*1000);
-      const finalLoan = Math.max(finalPrice - down, 0);
-      const finalPI = piPayment(finalLoan, rate, 30);
-      const finalTax = finalPrice * (taxPct/100) / 12;
-      const finalIns = insAnnual / 12;
-      const downPct = finalPrice > 0 ? (down/finalPrice)*100 : 0;
-      const finalPMI = downPct < 20 ? finalLoan * 0.008 / 12 : 0;
-      const finalEscrow = finalTax + finalIns + hoa + finalPMI;
-      const finalTotal = finalPI + finalEscrow;
+      const monthlyIncome = income / 12;
+      const budget = Math.max(0, Math.min(monthlyIncome * 0.28, monthlyIncome * 0.36 - debt));
+      const monthlyRate = rate / 1200;
+      const paymentFactor = monthlyRate / (1 - Math.pow(1 + monthlyRate, -360));
 
-      $('outPrice').textContent = fmt(finalPrice);
-      $('outLoan').textContent = fmt(finalLoan);
-      $('outMaxMonthly').textContent = fmt(maxHousing);
-      $('outPI').textContent = fmt(finalPI);
-      $('outEscrow').textContent = fmt(finalEscrow);
-      $('outTotal').textContent = fmt(finalTotal);
+      function paymentAt(price) {
+        const loan = Math.max(0, price - down);
+        const principalAndInterest = loan * paymentFactor;
+        const escrow = price * taxPct / 1200 + insAnnual / 12 + hoa;
+        const mortgageInsurance = down * 5 < price ? loan * 0.008 / 12 : 0;
+        return {loan, principalAndInterest, escrow, mortgageInsurance,
+          total: principalAndInterest + escrow + mortgageInsurance};
+      }
 
-      const frontDTI = (finalTotal / monthlyIncome) * 100;
-      const backDTI = ((finalTotal + debt) / monthlyIncome) * 100;
-      $('outFrontDTI').textContent = frontDTI.toFixed(0)+'%';
-      $('outBackDTI').textContent = backDTI.toFixed(0)+'%';
+      // Monthly cost rises with price, including the insurance step above 80% financing.
+      let lower = 0;
+      let upper = Math.floor((down + budget / paymentFactor) / 1000) + 1;
+      while (upper - lower > 1) {
+        const middle = Math.floor((upper + lower) / 2);
+        if (paymentAt(middle * 1000).total <= budget) lower = middle;
+        else upper = middle;
+      }
+      if (!lower) {
+        clearEstimate('No home price fits this budget in $1,000 steps. Review the income, debts and housing costs you entered.', budget);
+        return;
+      }
 
-      const fStatus = $('outFrontStatus');
-      fStatus.textContent = frontDTI <= 28 ? 'Comfortable' : (frontDTI <= 35 ? 'Acceptable' : 'Tight');
-      fStatus.className = 'ratioStatus' + (frontDTI > 35 ? ' bad' : '');
-      const bStatus = $('outBackStatus');
-      bStatus.textContent = backDTI <= 36 ? 'Strong' : (backDTI <= 43 ? 'Within limits' : 'Over limit');
-      bStatus.className = 'ratioStatus' + (backDTI > 43 ? ' bad' : '');
+      const price = lower * 1000;
+      const payment = paymentAt(price);
+      $('outPrice').textContent = fmt(price);
+      $('outLoan').textContent = fmt(payment.loan);
+      $('outMaxMonthly').textContent = fmt(budget);
+      $('outPI').textContent = fmt(payment.principalAndInterest);
+      $('outEscrow').textContent = fmt(payment.escrow);
+      $('outPMI').textContent = fmt(payment.mortgageInsurance);
+      $('outTotal').textContent = fmt(payment.total);
+      $('outFrontDTI').textContent = (payment.total / monthlyIncome * 100).toFixed(0) + '%';
+      $('outBackDTI').textContent = ((payment.total + debt) / monthlyIncome * 100).toFixed(0) + '%';
+      $('outSubText').textContent = defaultExplanation;
     }
 
-    ['rngIncome','rngDebt','rngDown','rngRate','rngTax','rngIns','rngHoa'].forEach(id => {
-      $(id).addEventListener('input', calc);
+    incomeSlider.addEventListener('input', () => {
+      incomeField.value = incomeSlider.value;
+      calc();
     });
-    $('numIncome').addEventListener('input', e => {
-      const v = +e.target.value;
-      if (isFinite(v) && v > 0) {
-        $('rngIncome').value = Math.min(v, 500000);
-        calc();
+    incomeField.addEventListener('input', () => {
+      if (Number.isFinite(incomeField.valueAsNumber) && incomeField.validity.valid) {
+        incomeSlider.value = incomeField.value;
       }
+      calc();
     });
+    for (const id of ['rngDebt','rngDown','rngRate','rngTax','rngIns','rngHoa']) {
+      $(id).addEventListener('input', calc);
+    }
     calc();
   })();
   </script>

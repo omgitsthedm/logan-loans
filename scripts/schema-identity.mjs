@@ -5,9 +5,12 @@ const legacyBusinessIds = new Set([
   'https://logan.loans/#organization',
   'https://logan.loans/#org',
 ]);
+const businessTypes = new Set(['Organization', 'LocalBusiness', 'FinancialService']);
+const rootBusinessUrls = new Set(['https://logan.loans/', 'https://logan.loans']);
 const types = (node) => [].concat(node?.['@type'] || []);
+const hasBusinessType = (node) => types(node).some((type) => businessTypes.has(type));
 export const isLoganBusiness = (node) => (
-  types(node).some((type) => ['Organization', 'LocalBusiness', 'FinancialService'].includes(type))
+  hasBusinessType(node)
   && /^Logan Loans(?:$|\s+[—–-])/.test(node.name || '')
 );
 
@@ -42,6 +45,10 @@ export function schemaIdentityIssues(schemas, canonicalUrl) {
     }
     if (legacyBusinessIds.has(node['@id'])) issues.push(`Legacy business identity ${node['@id']}`);
     if (isLoganBusiness(node) && node['@id'] !== BUSINESS_ID) issues.push('Logan Loans business lacks its canonical identity');
+    if (node['@id'] === BUSINESS_ID && hasBusinessType(node)) {
+      if (node.name !== 'Logan Loans') issues.push('Logan Loans business name must be consistent across pages');
+      if (node.url !== undefined && !rootBusinessUrls.has(node.url)) issues.push('Logan Loans business URL must use the site root');
+    }
     if (types(node).includes('Person') && node.name === 'Logan Sullivan' && node['@id'] !== PERSON_ID) {
       issues.push('Logan Sullivan lacks his distinct person identity');
     }

@@ -351,7 +351,7 @@
               </div>
               <input type="range" id="rngDownPct" min="0" max="50" step="0.5" value="20" aria-label="Down payment percentage">
               <div class="toggleRow" style="margin-top:10px">
-                <button type="button" class="toggleBtn" data-down="3.5">3.5% (FHA)</button>
+               <button type="button" class="toggleBtn" data-down="3.5" data-down-type="fha">3.5% (FHA)</button>
                 <button type="button" class="toggleBtn" data-down="5">5%</button>
                 <button type="button" class="toggleBtn is-active" data-down="20">20%</button>
                 <button type="button" class="toggleBtn" data-down="25">25%</button>
@@ -386,7 +386,7 @@
               <div class="typeRow">
                 <button type="button" class="typeBtn is-active" data-type="conv">Conventional</button>
                 <button type="button" class="typeBtn" data-type="fha">FHA</button>
-                <button type="button" class="typeBtn" data-type="va">VA (0% down)</button>
+       <button type="button" class="typeBtn" data-type="va">VA</button>
                 <button type="button" class="typeBtn" data-type="jumbo">Jumbo</button>
               </div>
             </div>
@@ -525,6 +525,7 @@
       <div class="wrap">
         <p class="kicker">How this calculator works</p>
         <h2 class="h2">How the estimate is calculated.</h2>
+        <p class="p">Have a monthly budget in mind but no home price yet? The <a class="uLink" href="./affordability-calculator">Arizona affordability calculator</a> starts with income and debts to estimate a purchase price. Use the payment calculator here when you already have a price to try.</p>
         <p class="p">Principal and interest use fixed-rate amortization: M = P[r(1+r)^n] / [(1+r)^n − 1]. P is the loan amount, r the monthly interest rate, and n the number of monthly payments. Taxes, insurance, and HOA are added separately.</p>
         <p class="p" style="margin-top:14px">Starting values are illustrative: a $500,000 home, 20% down, 7% interest over 30 years, property tax at 0.6% of price annually, $1,750 annual homeowners insurance, and no HOA. They are not current market averages or a lender offer. Mortgage-insurance assumptions vary by loan type and are explained below. Upfront program fees, closing costs, maintenance, and utilities are excluded. <a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/" target="_blank" rel="noopener">Compare the estimate with a lender’s Loan Estimate</a>.</p>
 
@@ -711,7 +712,19 @@
       $('lblDownAmt').textContent = fmt(r.down);
       $('lblRate').textContent = fmtPct(state.rate);
       $('lblTerm').textContent = state.term + '-year fixed';
-      $('lblType').textContent = ({conv:'Conventional', fha:'FHA', va:'VA (0% down)', jumbo:'Jumbo'})[state.type];
+      $('lblType').textContent = ({conv:'Conventional', fha:'FHA', va:'VA', jumbo:'Jumbo'})[state.type];
+      for (const button of document.querySelectorAll('[data-type]')) {
+        const selected = button.dataset.type === state.type;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      }
+      for (const button of document.querySelectorAll('[data-down]')) {
+        const percent = Number(button.dataset.down);
+        const presetType = button.dataset.downType;
+        const selected = percent === state.downPct && (!presetType || state.type === presetType);
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      }
       $('lblTaxPct').textContent = state.taxPct.toFixed(2) + '%';
       $('lblInsAnnual').textContent = fmt(state.insAnnual);
       $('lblHoa').textContent = fmt(state.hoa);
@@ -781,7 +794,7 @@
     // Wire inputs
     $('rngHomePrice').addEventListener('input', e => { state.homePrice = +e.target.value; $('numHomePrice').value = state.homePrice; render(); });
     $('numHomePrice').addEventListener('input', e => { const v = +e.target.value; if (!isFinite(v) || v <= 0) return; state.homePrice = v; $('rngHomePrice').value = Math.min(v, 3000000); render(); });
-    $('rngDownPct').addEventListener('input', e => { state.downPct = +e.target.value; document.querySelectorAll('[data-down]').forEach(b => b.classList.remove('is-active')); render(); });
+    $('rngDownPct').addEventListener('input', e => { state.downPct = +e.target.value; render(); });
     $('rngRate').addEventListener('input', e => { state.rate = +e.target.value; render(); });
     $('rngTaxPct').addEventListener('input', e => { state.taxPct = +e.target.value; render(); });
     $('rngInsAnnual').addEventListener('input', e => { state.insAnnual = +e.target.value; render(); });
@@ -789,9 +802,8 @@
 
     document.querySelectorAll('[data-down]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-down]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
         state.downPct = +btn.dataset.down;
+        if (btn.dataset.downType) state.type = btn.dataset.downType;
         $('rngDownPct').value = state.downPct;
         render();
       });
@@ -808,13 +820,10 @@
 
     document.querySelectorAll('[data-type]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
         state.type = btn.dataset.type;
         if (state.type === 'va') {
           state.downPct = 0;
           $('rngDownPct').value = 0;
-          document.querySelectorAll('[data-down]').forEach(b => b.classList.remove('is-active'));
         }
         render();
       });
