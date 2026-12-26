@@ -25,3 +25,5 @@ Production mortgage website with regulated disclosures and real Netlify lead for
 - Read `SOURCE_OF_TRUTH.md` for release/compliance facts only; historical reports are not startup context.
 
 Before edits run `git status --short`; before handoff build/audit proportionally and report Git, Netlify, and live state separately.
+
+Before any interface change, read `DESIGN.md`.
