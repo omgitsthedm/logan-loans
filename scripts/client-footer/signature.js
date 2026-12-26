@@ -21,6 +21,7 @@
       privacy.href = "/privacy";
       privacy.textContent = 'Privacy';
       root.querySelector('.lf-controls').replaceChildren(privacy);
+      signature.dataset.controlsReady = 'true'; // Hidden pages show a privacy link and never ask.
       return;
     }
     // The client's existing consent handler remains the only writer.

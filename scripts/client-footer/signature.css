@@ -172,8 +172,6 @@
   .lf-consent[data-first-choice] span { margin: 0; line-height: 1.2; }
 }
 
-.lf-destination::before { content: "View case study"; }
-
 .lf-controls[hidden] { display: none; }
 .lf-controls[hidden]{display:none!important}
 .lf-controls .lf-consent[data-first-choice] button{min-width:44px;min-height:44px;color:#fff}
