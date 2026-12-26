@@ -558,4 +558,11 @@ assert.equal(adsDenied.fbq, undefined, 'denied ads consent defines no fbq');
 const adsGpc = runAdsScenario({ gpc: true });
 assert.equal(adsGpc.scripts.length, 1, 'Global Privacy Control suppresses the pixel');
 assert.equal(adsGpc.fbq, undefined, 'Global Privacy Control leaves fbq undefined');
+// The analytics question sits above the Call and Get Pre-Approved bar at every width that shows the bar.
+const styles = await readFile(path.join(root, 'styles.css'), 'utf8');
+const question = await readFile(path.join(root, 'scripts/client-footer/signature.css'), 'utf8');
+const barUntil = styles.match(/@media \(max-width: (\d+px)\) \{\s*\.mobileBar\.mobileOnly \{ display: flex/)?.[1];
+assert.ok(barUntil, 'the width where the button bar stops was not found in styles.css');
+const raised = [...question.matchAll(/@media ?\(max-width: ?([\d.]+px)\) ?\{\s*(?:#signature:has\()?\.lf-consent\[data-first-choice\]/g)].map((rule) => rule[1]);
+assert.equal(raised.filter((width) => width === barUntil).length, 2, `the question must clear the button bar up to ${barUntil}, found ${raised.join(', ')}`);
 console.log('Analytics harness passed: consent signals, partner/newsletter failure/success/dedupe, Back-restore silence, Forward handoff clicks, direct-thank-you, and ads consent paths.');

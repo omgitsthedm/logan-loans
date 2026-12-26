@@ -132,7 +132,7 @@
   color: #d1deed;
   white-space: normal;
 }
-@media (max-width: 719px) {
+@media (max-width: 900px) {
   .lf-consent[data-first-choice]:not([hidden]) {
     bottom: calc(var(--rail-height, 76px) + 12px + env(safe-area-inset-bottom));
   }
@@ -179,4 +179,4 @@
 
 
 #signature:has(.lf-consent[data-first-choice]:not([hidden])){padding-bottom:calc(102px + env(safe-area-inset-bottom))}
-@media(max-width:719px){#signature:has(.lf-consent[data-first-choice]:not([hidden])){padding-bottom:calc(184px + env(safe-area-inset-bottom))}}
+@media(max-width:900px){#signature:has(.lf-consent[data-first-choice]:not([hidden])){padding-bottom:calc(184px + env(safe-area-inset-bottom))}}
