@@ -23,24 +23,48 @@
       root.querySelector('.lf-controls').replaceChildren(privacy);
       return;
     }
+    // The client's existing consent handler remains the only writer.
+    const controls = root.querySelector('.lf-controls');
+    controls.hidden = true;
+    const sheet = root.querySelector('link[rel="stylesheet"]');
+    function reveal() {
+      if (!sheet.sheet || !signature.isConnected) return;
+      controls.hidden = false;
+      signature.dataset.controlsReady = 'true';
+    }
+    sheet.addEventListener('load', reveal, { once: true });
+    sheet.addEventListener('error', () => {
+      controls.remove();
+      root.querySelector('.lf-mark')?.remove();
+    }, { once: true });
+    if (sheet.sheet) reveal();
     function remember() {
       try {
         const stored = localStorage.getItem(key);
         const known = ['granted','denied'].includes(stored);
         panel.hidden = Boolean(known);
+        if (known) panel.removeAttribute('data-first-choice');
         settings.hidden = !known;
       } catch { panel.hidden = false; settings.hidden = true; }
     }
     remember();
+    if (!panel.hidden) {
+      panel.setAttribute('data-first-choice','');
+      panel.querySelector('span').textContent = 'Allow analytics?';
+    }
     if (location.hash === '#lf-client-footer') requestAnimationFrame(() => signature.scrollIntoView({block:'end'}));
-    settings.onclick = () => { settings.hidden = true; panel.hidden = false; panel.querySelector('button').focus(); };
+    settings.onclick = () => { panel.removeAttribute("data-first-choice"); settings.hidden = true; panel.hidden = false; panel.querySelector('button').focus(); };
     panel.onclick = event => {
       const button = event.target.closest('button');
       if (!button) return;
+      const initial = panel.hasAttribute('data-first-choice');
       const allow = button.value === 'yes';
       if (typeof setConsent === 'function') setConsent(allow);
       remember();
-      if (!settings.hidden) settings.focus();
+      if (!settings.hidden) {
+        if (!initial) settings.focus({preventScroll:true});
+        panel.removeAttribute('data-first-choice');
+      }
     };
     window.addEventListener('storage', remember);
   }

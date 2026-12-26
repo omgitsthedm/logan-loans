@@ -304,7 +304,10 @@ function buildConsentBanner(force = false) {
     return;
   }
 
-  if (force !== true && document.querySelector('script[data-lf-signature]')) return;
+  if (force !== true && document.querySelector('script[data-lf-signature]')) {
+      window.setTimeout(() => { if (!document.querySelector('lf-client-signature[data-controls-ready]')) buildConsentBanner(true); }, 1400);
+      return;
+    }
   const banner = document.createElement('div');
   banner.id = 'consentBanner';
   banner.setAttribute('role', 'region');

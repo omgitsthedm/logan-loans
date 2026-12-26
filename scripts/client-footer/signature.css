@@ -106,3 +106,79 @@
   white-space: nowrap;
   margin: 0;
 }
+
+
+/* Keep the first choice within reach above the mobile action rail. */
+.lf-consent[data-first-choice]:not([hidden]) {
+  position: fixed;
+  z-index: 10000;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  grid-template-columns: minmax(0, 1fr) 52px 52px;
+  align-items: center;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid #ffffff77;
+  border-radius: 8px;
+  background: #152f4b;
+  color: #f7f8fa;
+  font: 500 16px/1.25 system-ui, sans-serif;
+  max-width: calc(100vw - 24px);
+}
+.lf-consent[data-first-choice] span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  margin-right: 8px;
+  font-size: 14px;
+  color: #d1deed;
+  white-space: normal;
+}
+@media (max-width: 719px) {
+  .lf-consent[data-first-choice]:not([hidden]) {
+    bottom: calc(var(--rail-height, 76px) + 12px + env(safe-area-inset-bottom));
+  }
+}
+.lf-consent span a { color: inherit; text-underline-offset: 3px; }
+
+.lf-consent[data-first-choice] strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 16px;
+  color: #f7f8fa;
+}
+.lf-consent[data-first-choice] button::before {
+  inset: 0;
+  background: #152f4b;
+  border-color: #7193b8;
+  border-radius: 6px;
+}
+.lf-consent[data-first-choice] button:is(:hover, :focus-visible)::before {
+  background: #164878;
+  border-color: #f7f8fa;
+}
+.lf-consent[data-first-choice] :is(button, a):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@media (max-width: 470px) {
+  .lf-consent[data-first-choice]:not([hidden]) {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(var(--rail-height, 76px) + 6px + env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr) 48px 48px;
+    max-width: none;
+    gap: 6px;
+    padding: 7px 8px;
+  }
+  .lf-consent[data-first-choice] span { margin: 0; line-height: 1.2; }
+}
+
+.lf-destination::before { content: "View case study"; }
+
+.lf-controls[hidden] { display: none; }
+.lf-controls[hidden]{display:none!important}
+.lf-controls .lf-consent[data-first-choice] button{min-width:44px;min-height:44px;color:#fff}
+.lf-controls .lf-consent[data-first-choice] span{font:500 16px/1.15 system-ui,sans-serif;color:#fff}
+
+
+#signature:has(.lf-consent[data-first-choice]:not([hidden])){padding-bottom:calc(102px + env(safe-area-inset-bottom))}
+@media(max-width:719px){#signature:has(.lf-consent[data-first-choice]:not([hidden])){padding-bottom:calc(184px + env(safe-area-inset-bottom))}}
